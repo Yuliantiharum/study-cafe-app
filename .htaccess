@@ -1,0 +1,10 @@
+Options -Indexes
+RewriteEngine On
+
+# Redirect login.html ke Login.php (case insensitive)
+RewriteRule ^login\.html$ Login.php [L,NC]
+
+# Allow direct access to files
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
